@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Список постов</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Посты</h1>
+        <a th:href="@{/posts/create}">Создать новый пост</a>
+        
+        <!-- Добавляем блок для сообщений об успехе/ошибке -->
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <div th:each="post : ${posts}">
+            <h2 class="post-title"><a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}">Название поста</a></h2>
+            <p>
+                От <span th:text="${post.author?.username ?: 'Аноним'}">Автор</span>
+                
+                <!-- КНОПКА ПОДПИСКИ -->
+                <!-- Эта форма отправляет запрос на новый SubscriptionController -->
+                <form th:action="@{/subscribe}" method="post" style="display:inline;">
+                    <input type="hidden" name="authorUsername" th:value="${post.author?.username}" />
+                    <button type="submit">Подписаться</button>
+                </form>
+                
+            </p>
+            <p th:text="${post.createdAt}">Дата</p>
+            <hr>
+        </div>
+    </div>
+</body>
+</html>
+

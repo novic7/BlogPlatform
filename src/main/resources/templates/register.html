@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Регистрация</h2>
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div>
+                <label>Имя пользователя: <input type="text" th:field="*{username}"/></label>
+            </div>
+             <div>
+                <label>Email: <input type="email" th:field="*{email}"/></label>
+            </div>
+            <div>
+                <!-- Используем passwordHash в модели как поле для пароля -->
+                <label>Пароль: <input type="password" th:field="*{passwordHash}"/></label>
+            </div>
+            <div>
+                <button type="submit">Зарегистрироваться</button>
+            </div>
+        </form>
+        <a th:href="@{/login}">Уже есть аккаунт? Войти</a>
+    </div>
+</body>
+</html>
+

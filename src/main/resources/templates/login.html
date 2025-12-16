@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Вход</h2>
+        <!-- Обрабатывается Spring Security на URL /login -->
+        <form th:action="@{/login}" method="post">
+            <div>
+                <!-- !!! name="username" ДОЛЖНО БЫТЬ ТАКИМ !!! -->
+                <label>Имя пользователя: <input type="text" name="username"/></label>
+            </div>
+            <div>
+                <!-- !!! name="password" ДОЛЖНО БЫТЬ ТАКИМ !!! -->
+                <label>Пароль: <input type="password" name="password"/></label>
+            </div>
+            <!-- CSRF токен необходим для POST запросов -->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <div>
+                <input type="submit" value="Войти"/>
+            </div>
+        </form>
+        <a th:href="@{/register}">Зарегистрироваться</a>
+    </div>
+</body>
+</html>

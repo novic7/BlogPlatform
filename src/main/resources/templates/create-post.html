@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="www.thymeleaf.org">
+<head>
+    <title>Создать пост</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Создать новый пост</h2>
+        
+        <!-- Добавляем CSRF токен для безопасности -->
+        <form th:action="@{/posts/create}" th:object="${post}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+            <div>
+                <!-- ПОЛЕ ЗАГОЛОВКА -->
+                <label>Заголовок: <input type="text" th:field="*{title}" required/></label>
+            </div>
+            <div>
+                <!-- ПОЛЕ СОДЕРЖАНИЯ -->
+                <label>Содержание: <textarea th:field="*{content}" rows="10" cols="50" required></textarea></label>
+            </div>
+            <div>
+                <!-- ПОЛЕ ДЛЯ ТЕГОВ -->
+                <label>Теги (через запятую, необязательно): 
+                    <input type="text" name="tagsString"/>
+                </label>
+            </div>
+            <div>
+                <!-- ЧЕКБОКС ВИДИМОСТИ -->
+                <label> 
+                    <input type="checkbox" name="isPublic" value="true" checked/> Сделать пост публичным
+                </label>
+            </div>
+            <div>
+                <button type="submit">Опубликовать</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

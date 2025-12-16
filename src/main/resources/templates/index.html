@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Главная страница блога</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать на блог-платформу</h1>
+        <nav>
+            <a th:href="@{/login}">Войти</a>
+            <a th:href="@{/register}">Зарегистрироваться</a>
+            <a th:href="@{/posts}">Все посты</a>
+        </nav>
+        <p>Используйте навигацию выше для взаимодействия с платформой.</p>
+    </div>
+</body>
+</html>

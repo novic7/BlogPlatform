@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Редактировать пост</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Редактировать пост</h2>
+        <!-- Форма отправляется на новый URL обновления -->
+        <form th:action="@{/posts/update/{id}(id=${post.id})}" th:object="${post}" method="post">
+            <div>
+                <label>Заголовок: <input type="text" th:field="*{title}"/></label>
+            </div>
+            <div>
+                <label>Содержание: <textarea th:field="*{content}" rows="10" cols="50"></textarea></label>
+            </div>
+            <div>
+                <!-- Поле для тегов, заполненное текущими тегами -->
+                <label>Теги (через запятую): 
+                    <input type="text" name="tagsString" th:value="${tagsString}"/>
+                </label>
+            </div>
+            <div>
+                <button type="submit">Сохранить изменения</button>
+            </div>
+        </form>
+        <a th:href="@{/posts/{id}(id=${post.id})}">Отмена</a>
+    </div>
+</body>
+</html>

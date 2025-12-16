@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Лента подписок</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ваша лента</h1>
+        <p>Здесь отображаются посты авторов, на которых вы подписаны.</p>
+
+        <a th:href="@{/posts/create}">Создать новый пост</a>
+        
+        <!-- Добавьте логику отображения постов -->
+        <div th:each="post : ${posts}">
+            <h2 class="post-title"><a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}">Название поста</a></h2>
+            <p>От <span th:text="${post.author?.username ?: 'Аноним'}">Автор</span></p>
+            <p th:text="${post.createdAt}">Дата</p>
+            <hr>
+        </div>
+        
+        <form th:action="@{/logout}" method="post">
+            <input type="submit" value="Выйти"/>
+        </form>
+    </div>
+</body>
+</html>
